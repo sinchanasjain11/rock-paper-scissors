@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        function showCountdown(event) {
+            event.preventDefault();
+            const countdown = document.getElementById("countdown");
+            const form = document.querySelector("form");
+            const resultBox = document.getElementById("result-box");
+
+            resultBox.style.display = "none";
+            countdown.innerText = "3...";
+            let count = 2;
+
+            const interval = setInterval(() => {
+                countdown.innerText = count + "...";
+                count--;
+
+                if (count < 0) {
+                    clearInterval(interval);
+                    countdown.innerText = "Go!";
+                    setTimeout(() => {
+                        form.submit();
+                    }, 500);
+                }
+            }, 800);
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Rock, Paper, Scissors 🎮</h1>
+        <form method="POST" onsubmit="showCountdown(event)">
+            <label for="choice">Choose your weapon:</label>
+            <select name="choice" id="choice" required>
+                <option value="rock">🪨 Rock</option>
+                <option value="paper">📄 Paper</option>
+                <option value="scissors">✂️ Scissors</option>
+            </select>
+            <button type="submit">Play!</button>
+        </form>
+
+        <div id="countdown" class="countdown"></div>
+
+        {% if result %}
+        <div id="result-box" class="result">
+            <p><strong>You chose:</strong> {{ user_choice }}</p>
+            <p><strong>Computer chose:</strong> {{ computer_choice }}</p>
+            <p><strong>Result:</strong> {{ result }}</p>
+        </div>
+        {% else %}
+        <div id="result-box" style="display: none;"></div>
+        {% endif %}
+    </div>
+</body>
+</html>
